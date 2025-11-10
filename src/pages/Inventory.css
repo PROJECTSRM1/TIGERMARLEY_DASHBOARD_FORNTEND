@@ -1,0 +1,89 @@
+.inventory-container {
+  padding: 40px;
+  background-color: #f5f6fa;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+.inventory-container h2 {
+  font-size: 28px;
+  color: #1e1e2f;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.inventory-subtitle {
+  color: #6c757d;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 16px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.inventory-table th {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.inventory-table tr:hover {
+  background: #fce8f1;
+  transition: 0.2s ease-in-out;
+}
+
+.product-name {
+  font-weight: 500;
+  color: #212529;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 14px;
+  min-width: 80px;
+  display: inline-block;
+  border: none !important;      
+  outline: none !important;    
+  background: transparent !important;
+}
+
+.status.in-stock {
+  color: #28a745; 
+}
+
+.status.medium-stock {
+  color: #ff9800; 
+}
+
+.status.low-stock {
+  color: #dc3545; 
+}
+
+.status:focus,
+.status:active,
+.status:focus-visible {
+  background: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent !important;
+}

@@ -1,0 +1,91 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #1e1e2f, #2a2a3b); 
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  height: 70px; 
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+.topbar-title {
+  flex: 1;
+  text-align: center;
+  font-size: 26px; 
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: absolute;
+  right: 32px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.username {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+}
+
+.avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+  box-shadow: 0 3px 8px rgba(221, 36, 118, 0.4);
+  text-transform: uppercase;
+  transition: transform 0.3s ease;
+}
+
+.avatar-circle:hover {
+  transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 18px;
+    text-align: center;
+  }
+
+  .topbar-title {
+    font-size: 22px;
+  }
+
+  .topbar-right {
+    position: static;
+    margin-top: 8px;
+  }
+
+  .avatar-circle {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+}

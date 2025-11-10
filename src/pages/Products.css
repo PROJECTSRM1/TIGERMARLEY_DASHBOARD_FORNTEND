@@ -1,0 +1,93 @@
+.products-page {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+}
+
+.products-page h1 {
+  font-size: 26px;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.products-page p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fdfdfd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.products-table th,
+.products-table td {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 14px;
+  color: #333;
+}
+
+.products-table thead {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  color: #fff;
+}
+
+.products-table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.products-table tbody tr:hover {
+  background-color: #fce8f1 !important;
+  transition: background 0.3s ease;
+}
+
+.status {
+  font-weight: 600;
+  text-transform: capitalize;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  background: transparent !important;
+}
+
+.status:focus,
+.status:active,
+.status:focus-visible,
+.products-table td:focus,
+.products-table td:active {
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.status.available {
+  color: #28a745;
+}
+
+.status.low-stock {
+  color: #ff9800;
+}
+
+.status.out-of-stock {
+  color: #dc3545;
+}
+
+.loading {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #555;
+  margin-top: 50px;
+}
