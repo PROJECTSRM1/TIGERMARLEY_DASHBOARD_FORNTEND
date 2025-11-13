@@ -19,47 +19,88 @@ import DashboardLayout from "./layout/DashboardLayout";
 import "./App.css";
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  // Load login state from localStorage
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    localStorage.getItem("isLoggedIn") === "true"
+  );
 
+  // Keep state in sync with localStorage
   useEffect(() => {
-    const loggedIn = localStorage.getItem("isLoggedIn") === "true";
-    setIsLoggedIn(loggedIn);
+    const handleStorageChange = () => {
+      setIsLoggedIn(localStorage.getItem("isLoggedIn") === "true");
+    };
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
   }, []);
+
+  // Guarded routes
+  const PrivateRoute = ({ children }) => {
+    return isLoggedIn ? children : <Navigate to="/login" replace />;
+  };
+
+  const PublicRoute = ({ children }) => {
+    return !isLoggedIn ? children : <Navigate to="/dashboard" replace />;
+  };
 
   return (
     <Routes>
+      {/* Root route */}
       <Route
         path="/"
+        element={<Navigate to={isLoggedIn ? "/dashboard" : "/login"} replace />}
+      />
+
+      {/* Public routes */}
+      <Route
+        path="/login"
         element={
-          isLoggedIn ? (
-            <Navigate to="/dashboard" replace />
-          ) : (
-            <Navigate to="/login" replace />
-          )
+          <PublicRoute>
+            <Login setIsLoggedIn={setIsLoggedIn} />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/signup"
+        element={
+          <PublicRoute>
+            <Signup />
+          </PublicRoute>
+        }
+      />
+      <Route
+        path="/forgot-password"
+        element={
+          <PublicRoute>
+            <ForgotPassword />
+          </PublicRoute>
         }
       />
 
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
+      {/* Dashboard routes inside layout */}
+      <Route
+        path="/"
+        element={
+          <PrivateRoute>
+            <DashboardLayout />
+          </PrivateRoute>
+        }
+      >
+        <Route path="dashboard" element={<Overview />} />
+        <Route path="products" element={<Products />} />
+        <Route path="orders" element={<Orders />} />
+        <Route path="customers" element={<Customers />} />
+        <Route path="analytics" element={<Analytics />} />
+        <Route path="inventory" element={<Inventory />} />
+        <Route path="support-tickets" element={<SupportTickets />} />
+        <Route path="settings" element={<Settings />} />
+        <Route
+          path="logout"
+          element={<Logout setIsLoggedIn={setIsLoggedIn} />}
+        />
+      </Route>
 
-      {isLoggedIn ? (
-        <Route element={<DashboardLayout />}>
-          <Route path="/dashboard" element={<Overview />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/orders" element={<Orders />} />
-          <Route path="/customers" element={<Customers />} />
-          <Route path="/analytics" element={<Analytics />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/logout" element={<Logout />} />
-          <Route path="/inventory" element={<Inventory />} />
-          <Route path="/support-tickets" element={<SupportTickets />} />
-
-        </Route>
-      ) : (
-        // Redirect all unknown routes to login
-        <Route path="*" element={<Navigate to="/login" replace />} />
-      )}
+      {/* Catch-all redirect */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

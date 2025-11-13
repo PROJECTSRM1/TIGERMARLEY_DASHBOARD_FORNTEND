@@ -7,15 +7,46 @@
   min-height: 100vh;
 }
 
-.orders-page h1 {
-  font-size: 26px;
-  color: #222;
-  margin-bottom: 10px;
+/* ===== Header + Search Flex ===== */
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap; /* for responsiveness */
 }
 
-.orders-page p {
+.page-title {
+  font-size: 26px;
+  color: #222;
+  font-weight: 600;
+  margin: 0;
+}
+
+.search-bar input {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 220px;
+  max-width: 100%;
+  transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: #ff512f;
+  box-shadow: 0 0 5px rgba(255, 81, 47, 0.4);
+}
+
+.orders-subtitle {
   color: #666;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
+}
+
+/* ===== Table ===== */
+.table-wrapper {
+  overflow-x: auto;
 }
 
 .orders-table {
@@ -49,6 +80,7 @@
   transition: 0.3s;
 }
 
+/* ===== Status ===== */
 .status {
   font-weight: 600;
   text-transform: capitalize;
@@ -68,4 +100,19 @@
 
 .status.cancelled {
   color: #dc3545;
+}
+
+/* ===== No Data ===== */
+.no-data {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+/* ===== Error Message ===== */
+.orders-page.error {
+  color: red;
+  font-weight: 600;
+  text-align: center;
+  padding: 20px;
 }

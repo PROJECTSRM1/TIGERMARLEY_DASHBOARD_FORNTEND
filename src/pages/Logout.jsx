@@ -2,24 +2,30 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Logout.css";
 
-function Logout() {
+function Logout({ setIsLoggedIn }) {
   const navigate = useNavigate();
-  const [showPopup] = useState(true); 
+  const [showPopup, setShowPopup] = useState(true);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleConfirm = () => {
     setIsLoggingOut(true);
+    setShowPopup(false);
+
+    // Clear all stored login/session data
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("username");
     localStorage.removeItem("token");
 
+    setIsLoggedIn(false);
+
+    // Redirect after small delay for animation
     setTimeout(() => {
       navigate("/login", { replace: true });
-    }, 2000);
+    }, 1500);
   };
 
   const handleCancel = () => {
-    navigate(-1); 
+    navigate(-1); // Go back to previous page
   };
 
   return (

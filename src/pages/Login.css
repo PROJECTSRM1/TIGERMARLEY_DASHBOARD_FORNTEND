@@ -12,6 +12,7 @@
   overflow: hidden;
 }
 
+/* ===== LOGIN CONTAINER ===== */
 .login-container {
   display: flex;
   align-items: center;
@@ -19,16 +20,17 @@
   flex-direction: column;
   width: 100%;
   gap: 15px;
-  max-height: 80vh;
+  max-height: 85vh;
 }
 
+/* ===== LOGIN FORM CARD ===== */
 .login-form {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(15px);
-  padding: 25px 20px;
-  border-radius: 14px;
-  width: 300px;
+  backdrop-filter: blur(18px);
+  padding: 40px 35px; /* Increased card size */
+  border-radius: 16px;
+  width: 380px; /* Increased width */
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -37,25 +39,27 @@
   animation: fadeIn 0.8s ease;
   flex-shrink: 0;
   transform: translateY(-20px);
-  box-shadow: none;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
 }
 
+/* ===== TITLES ===== */
 .login-card-title {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
   text-align: center;
   letter-spacing: 1px;
 }
 
 .login-form h2 {
   color: #ffffff;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
-  margin-bottom: 15px;
+  margin-bottom: 18px;
 }
 
+/* ===== INPUTS ===== */
 .login-form input {
   width: 100%;
   padding: 10px 12px;
@@ -78,6 +82,7 @@
   outline: none;
 }
 
+/* ===== BUTTON ===== */
 .login-form button {
   width: 100%;
   background: linear-gradient(90deg, #ff512f, #dd2476);
@@ -96,6 +101,7 @@
   transform: translateY(-2px);
 }
 
+/* ===== LINKS ===== */
 .error-message {
   color: #ff7777;
   font-size: 13px;
@@ -120,6 +126,7 @@
   text-decoration: underline;
 }
 
+/* ===== ANIMATION ===== */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -131,20 +138,21 @@
   }
 }
 
+/* ===== RESPONSIVE ===== */
 @media (max-width: 480px) {
   .login-form {
     width: 90%;
-    padding: 20px 15px;
+    padding: 25px 20px;
   }
 
   .login-card-title {
-    font-size: 20px;
-    margin-bottom: 10px;
+    font-size: 22px;
+    margin-bottom: 12px;
   }
 
   .login-form h2 {
     font-size: 18px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .login-form input,

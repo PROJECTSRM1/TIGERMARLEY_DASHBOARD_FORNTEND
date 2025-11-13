@@ -1,3 +1,4 @@
+/* ===== PAGE CONTAINER ===== */
 .customers-page {
   background: #fff;
   padding: 30px;
@@ -7,17 +8,33 @@
   min-height: 100vh;
 }
 
-.customers-page h1 {
+/* ===== HEADER + SEARCH FLEX ===== */
+.header-search-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap; /* allows search bar to wrap on smaller screens */
+}
+
+.customers-title {
   font-size: 26px;
   color: #222;
-  margin-bottom: 10px;
+  margin: 0; /* Remove extra margin */
 }
 
-.customers-page p {
-  color: #666;
-  margin-bottom: 25px;
+/* Optional: set search bar width */
+.header-search-container input {
+  width: 250px;
+  max-width: 100%;
 }
 
+/* ===== TABLE WRAPPER ===== */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+/* ===== TABLE STYLING ===== */
 .customers-table {
   width: 100%;
   border-collapse: collapse;
@@ -49,19 +66,24 @@
   transition: 0.3s;
 }
 
+/* ===== STATUS TEXT ===== */
 .status {
   font-weight: 600;
   text-transform: capitalize;
 }
 
 .status.active {
-  color: #28a745;
+  color: #28a745; /* green */
 }
 
 .status.inactive {
-  color: #ff9800;
+  color: #6c757d; /* gray */
 }
 
-.status.banned {
-  color: #dc3545;
+/* ===== ERROR MESSAGE ===== */
+.customers-page.error {
+  color: red;
+  font-weight: 600;
+  text-align: center;
+  padding: 20px;
 }

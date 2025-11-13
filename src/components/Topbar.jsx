@@ -2,17 +2,24 @@ import React from "react";
 import "./Topbar.css";
 
 function Topbar() {
-  const username = localStorage.getItem("username") || "Admin";
+  // Get the username from localStorage
+  const storedUsername = localStorage.getItem("username");
 
+  // Determine if username exists and is valid
+  const validUsername =
+    storedUsername && storedUsername.trim() !== "" && storedUsername !== "undefined"
+      ? storedUsername
+      : "Admin";
+
+  // Format: capitalize first letter, rest lowercase
   const formattedUsername =
-    username.charAt(0).toUpperCase() + username.slice(1).toLowerCase();
+    validUsername.charAt(0).toUpperCase() + validUsername.slice(1).toLowerCase();
 
-  const avatarInitial = formattedUsername.charAt(0);
+  // Avatar: show first letter in uppercase
+  const avatarInitial = formattedUsername.charAt(0).toUpperCase();
 
   return (
     <header className="topbar">
-      <div className="topbar-left"></div>
-
       <h2 className="topbar-title">Tiger Marley Dashboard</h2>
 
       <div className="topbar-right">

@@ -1,80 +1,129 @@
-.login-container {
+/* ===== PAGE LAYOUT ===== */
+.signup-page {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  height: 100vh;
   background: linear-gradient(135deg, #1e1e2f, #2a2a3b);
   font-family: "Poppins", sans-serif;
   color: #fff;
   padding: 20px;
+  overflow: hidden;
 }
 
-.login-form {
+/* ===== SIGNUP CONTAINER ===== */
+.signup-container {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(15px);
-  padding: 40px 30px;
+  backdrop-filter: blur(18px);
+  padding: 40px;
   border-radius: 16px;
-  width: 340px;
-  text-align: center;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  width: 700px; /* wider for two-column layout */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
   animation: fadeIn 0.8s ease;
 }
 
-.login-form h2 {
-  color: #ffffff;
-  font-size: 24px;
+/* ===== TITLE ===== */
+.brand-title {
+  color: #ff512f;
+  font-size: 26px;
   font-weight: 700;
-  margin-bottom: 25px;
-  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  text-align: center;
 }
 
-.login-form input {
-  width: 90%;
-  padding: 12px 14px;
-  margin-bottom: 18px;
+.signup-form h2 {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ===== FORM GRID ===== */
+.signup-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two equal columns */
+  gap: 18px 25px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ===== INPUTS ===== */
+.signup-form input {
+  width: 100%;
+  padding: 10px 12px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
-.login-form input::placeholder {
+.signup-form input::placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
 
-.login-form input:focus {
+.signup-form input:focus {
   border-color: #ff512f;
   box-shadow: 0 0 6px rgba(221, 36, 118, 0.4);
   outline: none;
 }
 
-.login-form button {
-  width: 90%;
-  background: linear-gradient(90deg, #ff512f, #dd2476);
+/* ===== PASSWORD FIELD ===== */
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 40px;
+  box-sizing: border-box;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ccc;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* ===== BUTTON (FULL WIDTH UNDER FORM) ===== */
+.signup-button {
+  grid-column: span 2;
+  width: 50%;
+  background: white;
   border: none;
-  color: #fff;
+  color: black;
   border-radius: 8px;
-  padding: 12px;
+  padding: 20px;
   font-size: 15px;
   font-weight: 600;
+  margin-left: 175px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 3px 10px rgba(221, 36, 118, 0.3);
 }
 
-.login-form button:hover {
-  background: linear-gradient(90deg, #dd2476, #ff512f);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(221, 36, 118, 0.5);
+.signup-button:hover {
+  background: black;
+  color: white;
+  transform: translateY(-1px);
 }
 
+/* ===== LINKS BELOW FORM ===== */
 .login-links {
-  margin-top: 20px;
-  text-align: center;
+  margin-top: 15px;
   font-size: 14px;
+  text-align: center;
   color: #ccc;
 }
 
@@ -90,6 +139,7 @@
   text-decoration: underline;
 }
 
+/* ===== ANIMATION ===== */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -101,14 +151,19 @@
   }
 }
 
-@media (max-width: 480px) {
-  .login-form {
+/* ===== RESPONSIVE (Mobile → Vertical Layout) ===== */
+@media (max-width: 768px) {
+  .signup-container {
     width: 90%;
-    padding: 30px 20px;
+    padding: 25px;
   }
 
-  .login-form input,
-  .login-form button {
-    width: 100%;
+  .signup-form {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .signup-button {
+    grid-column: span 1;
   }
 }

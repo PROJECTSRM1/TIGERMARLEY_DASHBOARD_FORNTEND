@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./Login.css";
 
-function Login() {
+function Login({ setIsLoggedIn }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -13,21 +13,30 @@ function Login() {
     e.preventDefault();
     setError("");
 
+    // Basic validation
+    if (!username.trim() || !password.trim()) {
+      setError("Please enter both username and password.");
+      return;
+    }
+
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/login", {
+      // Call backend login API
+      const res = await axios.post("http://localhost:5000/api/Auth/login", {
         username,
         password,
       });
 
+      // If login is successful:
       localStorage.setItem("isLoggedIn", "true");
-      localStorage.setItem("username", res.data.username);
+      localStorage.setItem("username", res.data.username || username);
 
-      navigate("/dashboard");
-      setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 100);
+      // Update app state
+      setIsLoggedIn(true);
+
+      // Navigate to dashboard
+      navigate("/dashboard", { replace: true });
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
+      setError(err.response?.data?.message || "Invalid username or password.");
     }
   };
 
@@ -69,7 +78,10 @@ function Login() {
             </p>
             <p className="signup-text">
               Don’t have an account?{" "}
-              <span className="signup-link" onClick={() => navigate("/signup")}>
+              <span
+                className="signup-link"
+                onClick={() => navigate("/signup")}
+              >
                 Sign Up
               </span>
             </p>

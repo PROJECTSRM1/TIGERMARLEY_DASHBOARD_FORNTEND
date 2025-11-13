@@ -1,61 +1,111 @@
 import React, { useEffect, useState } from "react";
+import axios from "axios";
+import SearchBar from "../components/SearchBar"; // ✅ Import reusable component
 import "./Customers.css";
 
 function Customers() {
   const [customers, setCustomers] = useState([]);
+  const [filteredData, setFilteredData] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/customers")
-      .then((response) => {
-        if (!response.ok) throw new Error("Failed to fetch customers");
-        return response.json();
-      })
-      .then((data) => {
-        setCustomers(data);
+    const fetchCustomers = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/Customer/list");
+        setCustomers(res.data);
+        setFilteredData(res.data);
         setLoading(false);
-      })
-      .catch((err) => {
-        setError(err.message);
+      } catch (err) {
+        console.error("Error fetching customers:", err);
+        setError("Failed to load customers. Please try again later.");
         setLoading(false);
-      });
+      }
+    };
+
+    fetchCustomers();
   }, []);
 
-  if (loading) return <p>Loading customers...</p>;
-  if (error) return <p style={{ color: "red" }}>Error: {error}</p>;
+  // 🔍 Filter customers by search input
+  useEffect(() => {
+    const results = customers.filter(
+      (customer) =>
+        customer.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        customer.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        customer.mobile.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+    setFilteredData(results);
+  }, [searchTerm, customers]);
+
+  if (loading) {
+    return (
+      <div className="customers-page">
+        <p>Loading customers...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return <div className="customers-page error">{error}</div>;
+  }
 
   return (
     <div className="customers-page">
-      <h1>Customers Management</h1>
-      <p>Here is a list of customers registered in the Tiger Marley store.</p>
+      {/* Header + Search container */}
+      <div className="header-search-container">
+        <h2 className="customers-title">👥 Customer List</h2>
 
-      <table className="customers-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Customer Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Orders</th>
-            <th>Join Date</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {customers.map((customer) => (
-            <tr key={customer.id}>
-              <td>{customer.id}</td>
-              <td>{customer.name}</td>
-              <td>{customer.email}</td>
-              <td>{customer.phone}</td>
-              <td>{customer.ordersCount}</td>
-              <td>{new Date(customer.joinDate).toLocaleDateString()}</td>
-              <td className={`status ${customer.status.toLowerCase()}`}>{customer.status}</td>
+        <SearchBar
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          placeholder="Search by name, email, or mobile..."
+        />
+      </div>
+
+      {/* Table wrapper for horizontal scrolling on small screens */}
+      <div className="table-wrapper">
+        <table className="customers-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Order Count</th>
+              <th>Join Date</th>
+              <th>Status</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {filteredData.length > 0 ? (
+              filteredData.map((customer) => (
+                <tr key={customer.id}>
+                  <td>{customer.id}</td>
+                  <td>{customer.customerName}</td>
+                  <td>{customer.email}</td>
+                  <td>{customer.mobile}</td>
+                  <td>{customer.orderCount}</td>
+                  <td>{new Date(customer.joinDate).toLocaleDateString()}</td>
+                  <td>
+                    <span
+                      className={`status ${customer.isActive ? "active" : "inactive"}`}
+                    >
+                      {customer.isActive ? "Active" : "Inactive"}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="7" style={{ textAlign: "center", padding: "20px" }}>
+                  No matching customers found.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
